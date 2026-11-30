@@ -1,0 +1,91 @@
+site_name: Nauka z projektów
+site_description: Lekcje spisane po pracy nad projektami — co zrobiliśmy, dlaczego tak i jak to przećwiczyć
+site_author: Józef Woziwoda
+
+site_url: https://josimate.github.io/nauka/
+repo_url: https://github.com/JosiMate/nauka
+repo_name: JosiMate/nauka
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: pl
+  icon:
+    logo: material/school-outline
+    repo: fontawesome/brands/github
+  palette:
+    - scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Przełącz na tryb jasny
+    - scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Przełącz na tryb ciemny
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - content.action.edit
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+    - search.suggest
+    - search.highlight
+
+extra_css:
+  - stylesheets/nauka.css
+
+extra_javascript:
+  # Quiz z natychmiastową odpowiedzią; błędne odpowiedzi trafiają do „Powtórek”.
+  - assets/js/quiz.js
+  # Fiszki: klik odwraca kartę, „Umiem / Jeszcze nie” zapisuje stan.
+  - assets/js/fiszki.js
+  # Strona „Do powtórki” zbiera to, czego jeszcze nie umiesz, ze wszystkich lekcji.
+  - assets/js/powtorki.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: "#"
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+  - tags
+  # Nawigacja z plików .nav.yml — nowa lekcja w katalogu projektu pojawia się sama.
+  - awesome-nav
+
+extra:
+  generator: false

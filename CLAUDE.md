@@ -1,0 +1,54 @@
+# Nauka z projektów — instrukcja dla Claude
+
+To repozytorium to osobista baza lekcji Józefa Woziwody. Po większej pracy nad
+którymś z jego projektów (LessonFlow, NotesFlow, MojeFinanse, inne) dopisz tu
+lekcję: co zrobiliście, dlaczego tak, jakie były alternatywy i jak to przećwiczyć.
+Strona: https://josimate.github.io/nauka/ (MkDocs Material, GitHub Pages).
+
+## Kiedy dodać lekcję
+
+- Po pracy, która wprowadziła coś nowego do nauczenia: nowy mechanizm, API,
+  wzorzec, decyzję z alternatywami, nietrywialny błąd i jego przyczynę.
+- Nie dla literówek, podbicia wersji ani zmian czysto kosmetycznych.
+  Wtedy wystarczy jedno zdanie w czacie.
+- Jedna sesja = zwykle jedna lekcja. Jeśli tematy są zupełnie różne, dwie.
+
+## Jak dodać lekcję
+
+1. Skopiuj `szablony/lekcja.md` do `docs/<projekt>/RRRR-MM-DD-krotki-slug.md`
+   (katalogi: `lessonflow`, `notesflow`, `mojefinanse`, `inne`; nowy projekt =
+   nowy katalog z `index.md` i `.nav.yml` jak w pozostałych + wpis w `docs/.nav.yml`
+   i karta na `docs/index.md`).
+2. Wypełnij wszystkie sekcje. Zasady treści:
+   - po polsku, prosto, bez żargonu bez wyjaśnienia;
+   - kod przed/po: krótkie, prawdziwe fragmenty z commitów (nie zmyślaj API);
+     jeśli fragment jest uproszczony, napisz to;
+   - „Dlaczego tak”: zawsze przynajmniej jedna odrzucona alternatywa i powód;
+   - quiz: 4–6 pytań, każde z wyjaśnieniem; sprawdzaj zrozumienie, nie pamięć nazw;
+   - fiszki: 4–8, jedna myśl na fiszkę;
+   - ćwiczenia: 3, od łatwego do trudniejszego, wykonalne w prawdziwym projekcie.
+3. Dopisz linię na górze listy w `docs/<projekt>/index.md`, pod komentarzem
+   `<!-- LEKCJE … -->`, w formacie:
+   `- **RRRR-MM-DD** — [Tytuł](RRRR-MM-DD-slug.md) · tagi`
+4. Sprawdź budowę: `pip install -r requirements.txt && mkdocs build --strict`.
+5. Commit: `lekcja(<projekt>): <tytuł>`. Wypchnij na `main` — workflow sam opublikuje stronę.
+6. W odpowiedzi w czacie podaj adres lekcji:
+   `https://josimate.github.io/nauka/<projekt>/RRRR-MM-DD-slug/`.
+
+Jeśli w sesji nie masz dostępu do tego repo, napisz lekcję według szablonu
+i daj ją jako plik `.md` z informacją, do którego katalogu ją wrzucić.
+
+## Czego tu nie wolno
+
+Repo jest **publiczne**. Żadnych haseł, kluczy, tokenów, adresów e-mail,
+danych uczniów ani prawdziwych nazwisk. Dane w przykładach — fikcyjne.
+
+## Elementy interaktywne
+
+- Quiz: `<div class="quiz" markdown="0"><script type="application/json">[…]</script></div>`,
+  pola `pytanie`, `opcje`, `poprawna` (indeks od 0), `wyjasnienie`.
+- Fiszki: `<div class="fiszki" markdown="0"><script type="application/json">[…]</script></div>`,
+  pola `przod`, `tyl`.
+- JSON musi być poprawny (cudzysłowy proste `"`, w tekście używaj „…” albo `\"`).
+- Strona „Do powtórki” zbiera błędne odpowiedzi i fiszki „Jeszcze nie” sama —
+  nie trzeba jej edytować.

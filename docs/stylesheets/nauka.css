@@ -1,0 +1,46 @@
+/* ---------- Quiz ---------- */
+.quiz { margin: 1.2em 0; }
+.qz-lista { padding-left: 1.2em; }
+.qz-pytanie { margin-bottom: 1.4em; }
+.qz-tresc { font-weight: 600; margin-bottom: .5em; }
+.qz-opcje { display: grid; gap: .4em; }
+.qz-opcja {
+  text-align: left; padding: .55em .8em; border-radius: .4em; cursor: pointer;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-code-bg-color); color: var(--md-default-fg-color);
+  font: inherit; transition: border-color .15s;
+}
+.qz-opcja:hover:not(:disabled) { border-color: var(--md-accent-fg-color); }
+.qz-opcja:disabled { cursor: default; opacity: .65; }
+.qz-opcja.qz-dobrze { border-color: #2e9e6b; background: rgba(46, 158, 107, .18); opacity: 1; }
+.qz-opcja.qz-zle { border-color: #d9534f; background: rgba(217, 83, 79, .18); opacity: 1; }
+.qz-wyjasnienie { margin-top: .5em; padding: .5em .8em; border-left: 3px solid var(--md-accent-fg-color); }
+.qz-wynik { font-weight: 600; }
+
+/* ---------- Fiszki ---------- */
+.fs-siatka { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .8em; margin: 1em 0; }
+.fs-karta { border: 1px solid var(--md-default-fg-color--lighter); border-radius: .5em; overflow: hidden; }
+.fs-karta.fs-do-powtorki { border-color: #e0a030; }
+.fs-obrot {
+  display: block; width: 100%; min-height: 7rem; padding: 1em; border: 0; cursor: pointer;
+  background: var(--md-code-bg-color); color: var(--md-default-fg-color); font: inherit; text-align: left;
+}
+.fs-tyl { display: none; }
+.fs-odwrocona .fs-przod { display: none; }
+.fs-odwrocona .fs-tyl { display: block; }
+.fs-odwrocona .fs-obrot { background: rgba(0, 150, 136, .14); }
+.fs-przod { font-weight: 600; }
+.fs-akcje { display: flex; }
+.fs-akcje button {
+  flex: 1; padding: .4em; border: 0; border-top: 1px solid var(--md-default-fg-color--lighter);
+  background: transparent; color: var(--md-default-fg-color--light); cursor: pointer; font: inherit; font-size: .85em;
+}
+.fs-akcje .fs-nie { border-right: 1px solid var(--md-default-fg-color--lighter); }
+.fs-akcje button:hover { color: var(--md-accent-fg-color); }
+
+/* ---------- Do powtórki ---------- */
+.pw-wpis { border: 1px solid var(--md-default-fg-color--lighter); border-radius: .4em; padding: .4em .8em; margin-bottom: .5em; }
+.pw-wpis summary { cursor: pointer; font-weight: 600; }
+.pw-typ { font-size: .75em; padding: .1em .45em; border-radius: .3em; background: var(--md-accent-fg-color--transparent); margin-right: .3em; }
+.pw-meta { font-size: .85em; color: var(--md-default-fg-color--light); }
+.qz-reset[hidden] { display: none; }
