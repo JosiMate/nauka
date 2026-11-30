@@ -53,24 +53,78 @@ tags:
 ## Sprawdź się
 
 <div class="quiz" markdown="0">
-<script type="application/json">
+<textarea hidden>
 [
   { "pytanie": "…", "opcje": ["…", "…", "…"], "poprawna": 0, "wyjasnienie": "…" }
 ]
-</script>
+</textarea>
 </div>
 
 ## Fiszki
 
 <div class="fiszki" markdown="0">
-<script type="application/json">
+<textarea hidden>
 [
   { "przod": "…", "tyl": "…" }
 ]
-</script>
+</textarea>
 </div>
 
-## Ćwiczenia
+## Ćwiczenia z kodem
+
+<div class="zadanie-kod" markdown="0">
+<textarea hidden data-pole="opis">
+{
+  "tytul": "1. <Krótko, co zrobić>",
+  "jezyk": "xml",
+  "polecenie": "<Polecenie; nazwy w `backtickach`>",
+  "dozwolone": ["LinearLayout", "TextView"],
+  "sprawdzenia": [
+    { "opis": "<Co ma być>", "zawiera": "<regex>" },
+    { "opis": "<Czego ma nie być>", "nie_zawiera": "<regex>" }
+  ],
+  "podpowiedzi": ["<Pierwsza, ogólna>", "<Druga, konkretna>"]
+}
+</textarea>
+<textarea hidden data-pole="start">
+<kod startowy>
+</textarea>
+<textarea hidden data-pole="rozwiazanie">
+<wzorcowe rozwiązanie>
+</textarea>
+</div>
+
+<div class="zadanie-kod" markdown="0">
+<textarea hidden data-pole="opis">
+{
+  "tytul": "2. <Funkcja w Kotlinie>",
+  "jezyk": "kotlin",
+  "polecenie": "<Co ma robić funkcja>. Uruchom testy przyciskiem ▶.",
+  "podpowiedzi": ["…", "…"]
+}
+</textarea>
+<textarea hidden data-pole="start">
+fun funkcja(x: Int): Int {
+    // TODO
+    return 0
+}
+</textarea>
+<textarea hidden data-pole="testy">
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class FunkcjaTest {
+    @Test fun przypadekPodstawowy() {
+        assertEquals(4, funkcja(2))
+    }
+}
+</textarea>
+<textarea hidden data-pole="rozwiazanie">
+fun funkcja(x: Int): Int = x * 2
+</textarea>
+</div>
+
+## Ćwiczenia w projekcie
 
 1. **<Łatwe>** — <powtórz to samo w innym miejscu>.
 2. **<Średnie>** — <zmodyfikuj rozwiązanie>.

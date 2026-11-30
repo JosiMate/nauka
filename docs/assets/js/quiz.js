@@ -32,12 +32,28 @@
     zapisz(dane);
   }
 
+  // Dane elementu: <textarea hidden> (zalecane — znaki < i > w kodzie nie są
+  // traktowane jak znaczniki), <template> albo <script type="application/json">.
+  // Uwaga: navigation.instant Materiala odtwarza znaczniki <script> BEZ atrybutu
+  // type, więc po przejściu między stronami script z JSON-em znika — dlatego
+  // szukamy też „gołego” skryptu, a w Markdownie używamy <textarea>.
+  function dane(host) {
+    const a = host.querySelector(":scope > textarea");
+    if (a) return a.value;
+    const t = host.querySelector(":scope > template");
+    if (t) return t.content.textContent;
+    const s = host.querySelector(":scope > script");
+    if (s) return s.textContent;
+    throw new Error("brak danych");
+  }
+  const P0 = { dane };
+
   function zbuduj(host) {
     if (host.dataset.gotowy) return;
     host.dataset.gotowy = "1";
     let pytania;
     try {
-      pytania = JSON.parse(host.querySelector("script[type='application/json']").textContent);
+      pytania = JSON.parse(P0.dane(host));
     } catch (e) {
       host.innerHTML = "<p><strong>Błąd w danych quizu.</strong></p>";
       return;
@@ -106,5 +122,5 @@
   if (window.document$) window.document$.subscribe(start);
   else document.addEventListener("DOMContentLoaded", start);
 
-  window.NaukaPowtorki = { KLUCZ, czytaj, zapisz, oznacz, esc };
+  window.NaukaPowtorki = { KLUCZ, czytaj, zapisz, oznacz, esc, dane };
 })();

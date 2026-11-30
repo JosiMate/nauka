@@ -21,7 +21,7 @@
     host.dataset.gotowy = "1";
     let karty;
     try {
-      karty = JSON.parse(host.querySelector("script[type='application/json']").textContent);
+      karty = JSON.parse(P.dane(host));
     } catch (e) {
       host.innerHTML = "<p><strong>Błąd w danych fiszek.</strong></p>";
       return;

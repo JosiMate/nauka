@@ -50,6 +50,9 @@ extra_javascript:
   - assets/js/fiszki.js
   # Strona „Do powtórki” zbiera to, czego jeszcze nie umiesz, ze wszystkich lekcji.
   - assets/js/powtorki.js
+  # Zadania z kodem: XML i reguły w przeglądarce, Python przez Pyodide (CDN),
+  # Kotlin przez Kotlin Playground (kompilacja na serwerze JetBrains).
+  - assets/js/zadania.js
 
 markdown_extensions:
   - abbr

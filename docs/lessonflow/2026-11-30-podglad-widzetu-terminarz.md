@@ -120,7 +120,7 @@ Glance a XML
 ## Sprawdź się
 
 <div class="quiz" markdown="0">
-<script type="application/json">
+<textarea hidden>
 [
   {
     "pytanie": "Dlaczego w układzie podglądu nie da się wywołać kodu Kotlina/Glance, który rysuje prawdziwy widżet?",
@@ -173,13 +173,13 @@ Glance a XML
     "wyjasnienie": "Wspólne są drawable i kolory, ale układ podglądu jest napisany osobno w XML. Automatycznie zgodny byłby dopiero podgląd generowany z kodu (Android 15+)."
   }
 ]
-</script>
+</textarea>
 </div>
 
 ## Fiszki
 
 <div class="fiszki" markdown="0">
-<script type="application/json">
+<textarea hidden>
 [
   { "przod": "Gdzie launcher szuka podglądu widżetu?", "tyl": "W pliku appwidget-provider (res/xml/…info.xml): atrybuty previewLayout i/lub previewImage." },
   { "przod": "Od której wersji Androida działa previewLayout?", "tyl": "Od Androida 12 (API 31). Starsze używają previewImage albo pokazują ikonę." },
@@ -188,10 +188,170 @@ Glance a XML
   { "przod": "Co łączy widżet Glance i jego podgląd XML?", "tyl": "Wspólne zasoby: drawable, kolory, wymiary. Układ jest osobny i trzeba go pilnować w dwóch miejscach." },
   { "przod": "previewLayout + previewImage razem — co się stanie?", "tyl": "Android 12+ pokaże układ, starsze wersje obrazek. To najpełniejsze pokrycie." }
 ]
-</script>
+</textarea>
 </div>
 
-## Ćwiczenia
+## Ćwiczenia z kodem
+
+Pisz w polu edytora i kliknij **Sprawdź**. Szkic zapisuje się sam, więc możesz wrócić później.
+
+<div class="zadanie-kod" markdown="0">
+<textarea hidden data-pole="opis">
+{
+  "tytul": "1. Podgląd na wszystkich wersjach Androida",
+  "jezyk": "xml",
+  "polecenie": "Dopisz do opisu widżetu oba rodzaje podglądu: układ `@layout/termswidgetpreview` (Android 12+) i obrazek `@drawable/termswidget_preview` (starsze wersje).",
+  "dozwolone": ["appwidget-provider"],
+  "sprawdzenia": [
+    { "opis": "Jest previewLayout wskazujący @layout/termswidgetpreview", "zawiera": "android:previewLayout\\s*=\\s*\"@layout/termswidgetpreview\"" },
+    { "opis": "Jest previewImage wskazujący @drawable/termswidget_preview", "zawiera": "android:previewImage\\s*=\\s*\"@drawable/termswidget_preview\"" },
+    { "opis": "Rozmiar widżetu bez zmian (minWidth 250dp)", "zawiera": "android:minWidth\\s*=\\s*\"250dp\"" }
+  ],
+  "podpowiedzi": [
+    "Oba atrybuty są w tym samym elemencie `appwidget-provider`, obok `android:minWidth`.",
+    "Zasób układu zapisujesz jako `@layout/nazwa`, a obrazek jako `@drawable/nazwa` — bez rozszerzenia .xml ani .png."
+  ]
+}
+</textarea>
+<textarea hidden data-pole="start">
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="180dp"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />
+</textarea>
+<textarea hidden data-pole="rozwiazanie">
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="180dp"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:previewLayout="@layout/termswidgetpreview"
+    android:previewImage="@drawable/termswidget_preview" />
+</textarea>
+</div>
+
+<div class="zadanie-kod" markdown="0">
+<textarea hidden data-pole="opis">
+{
+  "tytul": "2. Napraw układ podglądu",
+  "jezyk": "xml",
+  "polecenie": "Ten fragment podglądu nie wyświetli się w wyborze widżetów. Popraw go tak, żeby używał tylko widoków dozwolonych w RemoteViews, zachował cienką linię oddzielającą (1dp) i żeby kafelek z godziną 8:00 był turkusowy (#26A69A) — bez tworzenia nowego pliku drawable.",
+  "dozwolone": ["LinearLayout", "FrameLayout", "TextView", "ImageView"],
+  "sprawdzenia": [
+    { "opis": "Linia oddzielająca nadal jest (ImageView lub FrameLayout o wysokości 1dp)", "zawiera": "<(ImageView|FrameLayout)\\b[^>]*android:layout_height=\"1dp\"" },
+    { "opis": "Kafelek 8:00 nadal używa kształtu @drawable/shape_kafelek", "zawiera": "@drawable/shape_kafelek" },
+    { "opis": "Kafelek 8:00 jest barwiony na #26A69A przez backgroundTint", "zawiera": "(android:text=\"8:00\"[^>]*android:backgroundTint=\"#26A69A\")|(android:backgroundTint=\"#26A69A\"[^>]*android:text=\"8:00\")", "flagi": "msi" }
+  ],
+  "podpowiedzi": [
+    "Zwykły `View` nie jest na liście widoków RemoteViews. Zamień go na `ImageView` albo `FrameLayout` z tymi samymi atrybutami.",
+    "Kolor dodajesz atrybutem `android:backgroundTint` na tym samym `TextView`, który ma `android:background=\"@drawable/shape_kafelek\"`."
+  ]
+}
+</textarea>
+<textarea hidden data-pole="start">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="8:00"
+        android:background="@drawable/shape_kafelek" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#33FFFFFF" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dyżur · NASTĘPNE" />
+</LinearLayout>
+</textarea>
+<textarea hidden data-pole="rozwiazanie">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="8:00"
+        android:background="@drawable/shape_kafelek"
+        android:backgroundTint="#26A69A" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#33FFFFFF" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dyżur · NASTĘPNE" />
+</LinearLayout>
+</textarea>
+</div>
+
+<div class="zadanie-kod" markdown="0">
+<textarea hidden data-pole="opis">
+{
+  "tytul": "3. Kolor kafelka zależny od rodzaju wpisu",
+  "jezyk": "kotlin",
+  "polecenie": "W podglądzie kolory są wpisane na sztywno, ale w widżecie kolor zależy od rodzaju wpisu. Napisz funkcję `kolorKafelka`: wpis, który trwa teraz, zawsze ma #26A69A; pozostałe: LEKCJA → #5C6BC0, DYZUR → #FFA726, ZEBRANIE → #AB47BC, ZADANIE → #78909C. Uruchom testy przyciskiem ▶.",
+  "podpowiedzi": [
+    "Najpierw sprawdź `trwa` — jeśli true, od razu zwróć turkus.",
+    "Dla reszty użyj `when (rodzaj) { Rodzaj.LEKCJA -> \"#5C6BC0\" ... }`. Kompilator pilnuje, żebyś obsłużył każdy wariant enuma."
+  ]
+}
+</textarea>
+<textarea hidden data-pole="start">
+enum class Rodzaj { LEKCJA, DYZUR, ZEBRANIE, ZADANIE }
+
+fun kolorKafelka(rodzaj: Rodzaj, trwa: Boolean): String {
+    // TODO: zwróć kolor w formacie "#RRGGBB"
+    return ""
+}
+</textarea>
+<textarea hidden data-pole="testy">
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class KolorKafelkaTest {
+    @Test fun trwajacyWpisJestTurkusowy() {
+        assertEquals("#26A69A", kolorKafelka(Rodzaj.DYZUR, trwa = true))
+        assertEquals("#26A69A", kolorKafelka(Rodzaj.LEKCJA, trwa = true))
+    }
+
+    @Test fun kolorySpoczynkowe() {
+        assertEquals("#5C6BC0", kolorKafelka(Rodzaj.LEKCJA, trwa = false))
+        assertEquals("#FFA726", kolorKafelka(Rodzaj.DYZUR, trwa = false))
+        assertEquals("#AB47BC", kolorKafelka(Rodzaj.ZEBRANIE, trwa = false))
+        assertEquals("#78909C", kolorKafelka(Rodzaj.ZADANIE, trwa = false))
+    }
+}
+</textarea>
+<textarea hidden data-pole="rozwiazanie">
+enum class Rodzaj { LEKCJA, DYZUR, ZEBRANIE, ZADANIE }
+
+fun kolorKafelka(rodzaj: Rodzaj, trwa: Boolean): String {
+    if (trwa) return "#26A69A"
+    return when (rodzaj) {
+        Rodzaj.LEKCJA -> "#5C6BC0"
+        Rodzaj.DYZUR -> "#FFA726"
+        Rodzaj.ZEBRANIE -> "#AB47BC"
+        Rodzaj.ZADANIE -> "#78909C"
+    }
+}
+</textarea>
+</div>
+
+## Ćwiczenia w projekcie
 
 1. **Łatwe** — Zmień w `termswidgetpreview.xml` kolor kafelka „TERAZ” przez sam `backgroundTint` i sprawdź na emulatorze (Android 12+), że w wyborze widżetów widać nowy kolor. Nic poza tym atrybutem nie powinno się zmienić.
 2. **Średnie** — Dodaj Terminarzowi `android:previewImage`: zrób zrzut widżetu na emulatorze, przytnij go, zapisz jako `res/drawable-nodpi/termswidget_preview.png` i sprawdź na emulatorze z Androidem 11, że zamiast ikony widać obrazek.

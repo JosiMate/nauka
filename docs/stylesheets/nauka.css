@@ -44,3 +44,32 @@
 .pw-typ { font-size: .75em; padding: .1em .45em; border-radius: .3em; background: var(--md-accent-fg-color--transparent); margin-right: .3em; }
 .pw-meta { font-size: .85em; color: var(--md-default-fg-color--light); }
 .qz-reset[hidden] { display: none; }
+
+/* ---------- Zadania z kodem ---------- */
+.zk-box { border: 1px solid var(--md-default-fg-color--lighter); border-radius: .5em; padding: .8em 1em; margin: 1.2em 0; }
+.zk-box.zk-zaliczone { border-color: #2e9e6b; }
+.zk-naglowek { display: flex; align-items: center; gap: .5em; margin-bottom: .4em; }
+.zk-jezyk { font-size: .7em; font-weight: 700; padding: .15em .5em; border-radius: .3em; background: var(--md-accent-fg-color--transparent); color: var(--md-accent-fg-color); }
+.zk-znacznik { margin-left: auto; font-size: .8em; color: #2e9e6b; display: none; }
+.zk-zaliczone .zk-znacznik { display: inline; }
+.zk-kod {
+  width: 100%; box-sizing: border-box; padding: .7em .8em; border-radius: .4em; resize: vertical;
+  font-family: var(--md-code-font-family); font-size: .8em; line-height: 1.5; tab-size: 4;
+  background: var(--md-code-bg-color); color: var(--md-code-fg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+}
+.zk-kod:focus { outline: 2px solid var(--md-accent-fg-color); outline-offset: -1px; }
+.zk-przyciski { display: flex; flex-wrap: wrap; gap: .4em; margin: .6em 0; }
+.zk-przyciski .md-button { margin: 0; padding: .35em 1em; font-size: .75rem; }
+.zk-przyciski [hidden] { display: none; }
+.zk-wyniki { list-style: none; padding-left: 0 !important; margin-left: 0 !important; }
+.zk-wyniki li { margin: .2em 0 !important; }
+.zk-ok { color: #2e9e6b; }
+.zk-blad { color: #d9534f; }
+.zk-info { color: var(--md-default-fg-color--light); font-size: .85em; margin-left: 1.3em; white-space: pre-wrap; }
+.zk-brawo { font-weight: 700; color: #2e9e6b; }
+.zk-jeszcze { color: var(--md-default-fg-color--light); }
+.zk-podpowiedz { border-left: 3px solid #e0a030; padding-left: .6em; }
+.zk-wyjscie { background: var(--md-code-bg-color); padding: .5em .8em; border-radius: .3em; font-size: .8em; }
+.zk-wyjscie[hidden], .zk-rozwiazanie[hidden] { display: none; }
+.zk-uwaga { font-size: .8em; color: var(--md-default-fg-color--light); }

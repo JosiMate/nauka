@@ -26,7 +26,11 @@ Strona: https://josimate.github.io/nauka/ (MkDocs Material, GitHub Pages).
    - „Dlaczego tak”: zawsze przynajmniej jedna odrzucona alternatywa i powód;
    - quiz: 4–6 pytań, każde z wyjaśnieniem; sprawdzaj zrozumienie, nie pamięć nazw;
    - fiszki: 4–8, jedna myśl na fiszkę;
-   - ćwiczenia: 3, od łatwego do trudniejszego, wykonalne w prawdziwym projekcie.
+   - ćwiczenia z kodem: 2–3 interaktywne zadania (`zadanie-kod`), które
+     strona sama sprawdza — od łatwego do trudniejszego; każde z 2 podpowiedziami
+     i wzorcowym rozwiązaniem. Rozwiązanie MUSI przechodzić własne sprawdzenia
+     (sprawdź w przeglądarce albo przynajmniej przejdź reguły ręcznie);
+   - ćwiczenia w projekcie: 3, wykonalne w prawdziwym repo.
 3. Dopisz linię na górze listy w `docs/<projekt>/index.md`, pod komentarzem
    `<!-- LEKCJE … -->`, w formacie:
    `- **RRRR-MM-DD** — [Tytuł](RRRR-MM-DD-slug.md) · tagi`
@@ -45,10 +49,32 @@ danych uczniów ani prawdziwych nazwisk. Dane w przykładach — fikcyjne.
 
 ## Elementy interaktywne
 
-- Quiz: `<div class="quiz" markdown="0"><script type="application/json">[…]</script></div>`,
+- Quiz: `<div class="quiz" markdown="0"><textarea hidden>[…]</textarea></div>`,
   pola `pytanie`, `opcje`, `poprawna` (indeks od 0), `wyjasnienie`.
-- Fiszki: `<div class="fiszki" markdown="0"><script type="application/json">[…]</script></div>`,
+- Fiszki: `<div class="fiszki" markdown="0"><textarea hidden>[…]</textarea></div>`,
   pola `przod`, `tyl`.
+- Zadanie z kodem: `<div class="zadanie-kod" markdown="0">` z polami
+  `<textarea hidden data-pole="opis|start|testy|rozwiazanie">`. Kod w polach
+  piszesz normalnie (nowe linie, `<`, `>`); unikaj tylko `&` i `</textarea>`.
+  `opis` to JSON: `tytul`, `jezyk`, `polecenie` (`kod` w backtickach),
+  `podpowiedzi` (lista), opcjonalnie `sprawdzenia` i `dozwolone`.
+  Wybór `jezyk`:
+  - `xml` — układy, manifesty, opisy widżetów: sprawdza składnię XML,
+    `dozwolone` (lista nazw elementów) i `sprawdzenia`;
+  - `kotlin` — logika w czystym Kotlinie (bez Androida!): edytor Kotlin
+    Playground, testy JUnit 4 w polu `testy` (`import org.junit.Assert.*`,
+    `import org.junit.Test`, klasa z `@Test fun`); kompiluje serwer JetBrains;
+  - `python` — kod uruchamiany w przeglądarce (Pyodide); w polu `testy`
+    funkcje `test_*` z `assert` i czytelnym komunikatem;
+  - `tekst` — tylko `sprawdzenia` (np. fragment Kotlina z Androidem, którego
+    nie da się uruchomić poza projektem).
+  `sprawdzenia`: lista `{ "opis": "…", "zawiera": "regex" }` albo
+  `{ "opis": "…", "nie_zawiera": "regex" }`, opcjonalnie `"flagi"` (domyślnie `ms`).
+  W JSON-ie ukośnik w regexie piszesz podwójnie (`\\s`), cudzysłów jako `\"`.
+  Reguły pisz tak, żeby przepuszczały różne poprawne rozwiązania
+  (kolejność atrybutów, spacje), a nie tylko wzorcowe.
+- Dane quizu i fiszek trzymaj w `<textarea hidden>`, nie w `<script>` —
+  nawigacja Materiala gubi atrybut `type` skryptów.
 - JSON musi być poprawny (cudzysłowy proste `"`, w tekście używaj „…” albo `\"`).
 - Strona „Do powtórki” zbiera błędne odpowiedzi i fiszki „Jeszcze nie” sama —
   nie trzeba jej edytować.
