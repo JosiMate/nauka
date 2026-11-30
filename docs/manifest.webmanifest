@@ -1,0 +1,19 @@
+{
+  "name": "Nauka z projektów",
+  "short_name": "Nauka",
+  "description": "Lekcje, quizy, fiszki i zadania z kodem z moich projektów",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1e2129",
+  "theme_color": "#00897b",
+  "icons": [
+    { "src": "assets/ikony/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/ikony/ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/ikony/ikona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Do powtórki", "url": "powtorki/", "icons": [{ "src": "assets/ikony/ikona-192.png", "sizes": "192x192" }] }
+  ]
+}

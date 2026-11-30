@@ -42,6 +42,13 @@ Strona: https://josimate.github.io/nauka/ (MkDocs Material, GitHub Pages).
 Jeśli w sesji nie masz dostępu do tego repo, napisz lekcję według szablonu
 i daj ją jako plik `.md` z informacją, do którego katalogu ją wrzucić.
 
+## Telefon
+
+Józef uczy się głównie na smartfonie (strona jest instalowana jako aplikacja
+i działa offline). Dlatego: krótkie akapity, fiszki i pytania mieszczące się
+na ekranie, kod startowy w zadaniach z liniami do ok. 50 znaków, tabele
+najwyżej 3–4 kolumny. Po zmianie JS/CSS sprawdź widok w emulacji telefonu.
+
 ## Czego tu nie wolno
 
 Repo jest **publiczne**. Żadnych haseł, kluczy, tokenów, adresów e-mail,

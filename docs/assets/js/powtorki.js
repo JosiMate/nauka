@@ -14,7 +14,17 @@
       host.innerHTML = `<p class="pw-pusto">Nic do powtórki. Rozwiąż quiz albo przejrzyj fiszki w którejś lekcji — to, czego jeszcze nie umiesz, pojawi się tutaj.</p>`;
       return;
     }
-    host.innerHTML = `<p class="pw-ile">Do powtórki: <strong>${wpisy.length}</strong></p>`;
+    host.innerHTML = `<p class="pw-ile">Do powtórki: <strong>${wpisy.length}</strong></p>` +
+      `<button type="button" class="md-button md-button--primary pw-start">Powtarzaj po kolei</button>`;
+    host.querySelector(".pw-start").addEventListener("click", () => {
+      window.NaukaTryb.start(wpisy.map(([id, w]) => ({
+        id, przod: w.pytanie, tyl: w.odpowiedz, dodatek: w.wyjasnienie || ("z lekcji: " + w.tytul)
+      })), {
+        tytul: "Powtórka",
+        onUmiem: (k) => P.oznacz(k.id, null),
+        onKoniec: zbuduj
+      });
+    });
     const lista = document.createElement("div");
     lista.className = "pw-lista";
     wpisy.forEach(([id, w]) => {

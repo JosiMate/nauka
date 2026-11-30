@@ -30,6 +30,14 @@ Po każdej większej pracy nad projektem trafia tu lekcja: **co zrobiliśmy, dla
 4. **Wróć do [Do powtórki](powtorki.md)** po kilku dniach. Tam zbiera się wszystko, na czym się potknąłeś, ze wszystkich lekcji.
 5. **Zrób ćwiczenie** — najlepiej w prawdziwym projekcie, na osobnej gałęzi.
 
+!!! tip "Na telefonie"
+    Dodaj stronę do ekranu głównego — otwiera się wtedy jak aplikacja i działa bez internetu (lekcje, quizy, fiszki; tylko uruchamianie Pythona i Kotlina potrzebuje sieci).
+
+    - **Android (Chrome):** menu ⋮ → *Zainstaluj aplikację* albo *Dodaj do ekranu głównego*.
+    - **iPhone (Safari):** przycisk *Udostępnij* → *Do ekranu początkowego*.
+
+    Fiszki i powtórki mają przycisk **„Ucz się po kolei”** — jedna karta na cały ekran, przesuń w prawo = umiem, w lewo = jeszcze nie.
+
 !!! note "Gdzie zapisuje się postęp"
     Wyniki quizów i stan fiszek zostają tylko w tej przeglądarce (localStorage). Nic nie jest wysyłane.
 

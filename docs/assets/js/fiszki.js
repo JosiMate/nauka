@@ -55,7 +55,21 @@
       stan();
       siatka.appendChild(el);
     });
-    host.appendChild(siatka);
+    const ucz = document.createElement("button");
+    ucz.type = "button";
+    ucz.className = "md-button md-button--primary fs-ucz";
+    ucz.textContent = `Ucz się po kolei (${karty.length})`;
+    ucz.addEventListener("click", () => {
+      window.NaukaTryb.start(karty.map((k, nr) => Object.assign({ nr }, k)), {
+        tytul: "Fiszki: " + tytul,
+        onNie: (k) => P.oznacz("fiszka|" + strona + "|" + k.nr,
+          { typ: "fiszka", pytanie: k.przod, odpowiedz: k.tyl, strona, tytul, kiedy: Date.now() }),
+        onUmiem: (k) => P.oznacz("fiszka|" + strona + "|" + k.nr, null),
+        onKoniec: () => siatka.querySelectorAll(".fs-karta").forEach((el, nr) =>
+          el.classList.toggle("fs-do-powtorki", !!P.czytaj()["fiszka|" + strona + "|" + nr]))
+      });
+    });
+    host.append(ucz, siatka);
   }
 
   function start() { document.querySelectorAll(".fiszki").forEach(zbuduj); }
