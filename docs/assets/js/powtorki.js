@@ -43,6 +43,8 @@
     host.appendChild(lista);
   }
 
+  // Po synchronizacji z innym urządzeniem lista może się zmienić.
+  if (window.NaukaMagazyn) window.NaukaMagazyn.naZmiane((z) => { if (z === "zdalnie") zbuduj(); });
   if (window.document$) window.document$.subscribe(zbuduj);
   else document.addEventListener("DOMContentLoaded", zbuduj);
 })();

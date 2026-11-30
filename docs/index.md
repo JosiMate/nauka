@@ -39,6 +39,6 @@ Po każdej większej pracy nad projektem trafia tu lekcja: **co zrobiliśmy, dla
     Fiszki i powtórki mają przycisk **„Ucz się po kolei”** — jedna karta na cały ekran, przesuń w prawo = umiem, w lewo = jeszcze nie.
 
 !!! note "Gdzie zapisuje się postęp"
-    Wyniki quizów i stan fiszek zostają tylko w tej przeglądarce (localStorage). Nic nie jest wysyłane.
+    Na urządzeniu (w przeglądarce). Żeby telefon i komputer miały ten sam postęp, włącz synchronizację w [Ustawieniach](ustawienia.md) — działa przez Twój skrypt Google Apps Script. Tam jest też zapis i wczytanie postępu z pliku.
 
 Lekcje mają też tagi — zobacz [listę tagów](tagi.md).

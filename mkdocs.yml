@@ -46,6 +46,10 @@ extra_css:
   - stylesheets/nauka.css
 
 extra_javascript:
+  # Wspólny zapis postępu (z czasami zmian) — MUSI być pierwszy.
+  - assets/js/magazyn.js
+  # Synchronizacja przez Google Apps Script (adres i hasło tylko w przeglądarce).
+  - assets/js/synchronizacja.js
   # Quiz z natychmiastową odpowiedzią; błędne odpowiedzi trafiają do „Powtórek”.
   - assets/js/quiz.js
   # Tryb nauki „jedna karta na ekran” (telefon) — używany przez fiszki i powtórki.
@@ -59,6 +63,8 @@ extra_javascript:
   - assets/js/zadania.js
   # Instalacja na ekranie głównym i praca offline (sw.js).
   - assets/js/pwa.js
+  # Strona „Ustawienia”: formularz synchronizacji, eksport/import.
+  - assets/js/ustawienia.js
 
 markdown_extensions:
   - abbr

@@ -83,5 +83,9 @@ danych uczniów ani prawdziwych nazwisk. Dane w przykładach — fikcyjne.
 - Dane quizu i fiszek trzymaj w `<textarea hidden>`, nie w `<script>` —
   nawigacja Materiala gubi atrybut `type` skryptów.
 - JSON musi być poprawny (cudzysłowy proste `"`, w tekście używaj „…” albo `\"`).
+- Postęp zapisuj wyłącznie przez `window.NaukaMagazyn` (`magazyn.js`), nigdy
+  bezpośrednio w `localStorage` — inaczej nie będzie synchronizowany.
+  Serwer synchronizacji: `apps-script/Kod.gs` (reguła scalania musi być
+  taka sama jak w `magazyn.js`).
 - Strona „Do powtórki” zbiera błędne odpowiedzi i fiszki „Jeszcze nie” sama —
   nie trzeba jej edytować.

@@ -24,22 +24,23 @@
  *   kotlin  — edytor Kotlin Playground (JetBrains); kod jest kompilowany na
  *             serwerze JetBrains i sprawdzany testami JUnit z pola „testy”.
  *
- * Postęp i szkic rozwiązania zostają w localStorage tej przeglądarki.
+ * Postęp i szkic rozwiązania zapisuje magazyn.js (i synchronizuje, jeśli włączone).
  */
 (function () {
   "use strict";
 
-  const KLUCZ = "nauka.zadania.v1";
   const PYODIDE = window.NAUKA_PYODIDE || "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
   const KOTLIN_PLAYGROUND = window.NAUKA_KOTLIN || "https://unpkg.com/kotlin-playground@1";
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const czytaj = () => { try { return JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch (e) { return {}; } };
+  // Zapis przez NaukaMagazyn (magazyn.js) — synchronizowany między urządzeniami.
+  // Szkic dłuższy niż 7000 znaków nie jest wysyłany (limit wpisu w Apps Script).
+  const czytaj = () => window.NaukaMagazyn.pobierz("zadania");
   const zapiszStan = (id, zmiana) => {
-    const d = czytaj();
-    d[id] = Object.assign({}, d[id], zmiana);
-    try { localStorage.setItem(KLUCZ, JSON.stringify(d)); } catch (e) { /* tryb prywatny */ }
+    const nowy = Object.assign({}, czytaj()[id], zmiana);
+    if (nowy.szkic && nowy.szkic.length > 7000) nowy.szkic = nowy.szkic.slice(0, 7000);
+    window.NaukaMagazyn.ustaw("zadania", id, nowy);
   };
   // Pierwsza i ostatnia pusta linia z <textarea> to artefakt zapisu w Markdownie.
   const pole = (host, nazwa) => {

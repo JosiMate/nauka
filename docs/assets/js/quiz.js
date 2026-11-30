@@ -10,27 +10,22 @@
  *     </script>
  *     </div>
  *
- * Wyniki zostają tylko w przeglądarce (localStorage). Pytanie z błędną
+ * Wyniki zapisuje magazyn.js (localStorage + opcjonalna synchronizacja). Pytanie z błędną
  * odpowiedzią trafia na stronę „Do powtórki”; poprawna odpowiedź je stamtąd zdejmuje.
  */
 (function () {
   "use strict";
 
-  const KLUCZ = "nauka.powtorki.v1";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  function czytaj() {
-    try { return JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch (e) { return {}; }
-  }
-  function zapisz(dane) {
-    try { localStorage.setItem(KLUCZ, JSON.stringify(dane)); } catch (e) { /* tryb prywatny */ }
-  }
-  function oznacz(id, wpis) {
-    const dane = czytaj();
-    if (wpis) dane[id] = wpis; else delete dane[id];
-    zapisz(dane);
-  }
+  // Zapis przez NaukaMagazyn (magazyn.js) — synchronizowany między urządzeniami.
+  const M = window.NaukaMagazyn;
+  const czytaj = () => M.pobierz("powtorki");
+  const oznacz = (id, wpis) => {
+    const jest = !!czytaj()[id];
+    if (wpis || jest) M.ustaw("powtorki", id, wpis || null);
+  };
 
   // Dane elementu: <textarea hidden> (zalecane — znaki < i > w kodzie nie są
   // traktowane jak znaczniki), <template> albo <script type="application/json">.
@@ -122,5 +117,5 @@
   if (window.document$) window.document$.subscribe(start);
   else document.addEventListener("DOMContentLoaded", start);
 
-  window.NaukaPowtorki = { KLUCZ, czytaj, zapisz, oznacz, esc, dane };
+  window.NaukaPowtorki = { czytaj, oznacz, esc, dane };
 })();

@@ -124,3 +124,17 @@ html.tn-otwarty, html.tn-otwarty body { overflow: hidden; }
   .fs-ucz, .pw-start { width: 100%; min-height: 48px; }
   .pw-umiem { width: 100%; }
 }
+
+/* ---------- Ustawienia ---------- */
+.us-blok { border: 1px solid var(--md-default-fg-color--lighter); border-radius: .5em; padding: .8em 1em; }
+.us-form label { display: block; margin: .6em 0; font-size: .85em; }
+.us-form input {
+  display: block; width: 100%; box-sizing: border-box; margin-top: .3em; padding: .6em .7em; font-size: 16px;
+  border-radius: .4em; border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-code-bg-color); color: var(--md-default-fg-color);
+}
+.us-przyciski { display: flex; flex-wrap: wrap; gap: .5em; margin: .6em 0; }
+.us-przyciski .md-button { margin: 0; cursor: pointer; }
+.us-przyciski[hidden], .us-form[hidden] { display: none; }
+.us-ile { font-size: .85em; color: var(--md-default-fg-color--light); }
+@media screen and (max-width: 44.9375em) { .us-przyciski .md-button { flex: 1 1 100%; text-align: center; min-height: 44px; } }
