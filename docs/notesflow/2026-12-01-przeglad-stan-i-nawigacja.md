@@ -14,7 +14,7 @@ tags:
 # Przegląd kodu: stan i nawigacja w pierwszej wersji NotesFlow
 
 !!! abstract "W skrócie"
-    NotesFlow ma już listę notatek, dodawanie i edytor. To przegląd tego kodu: co jest dobrze, co nie działa i dlaczego. Najważniejszy błąd: nowa notatka zapisuje się, ale lista jej nie pokazuje. Uczysz się, jak Compose trzyma stan, jak go „podnosić” do góry i jak opisać ekrany typem, żeby kompilator pilnował nawigacji.
+    NotesFlow ma już listę notatek, dodawanie i edytor. Zrobiliśmy przegląd tego kodu (co jest dobrze, co nie działa i dlaczego), a potem poprawki. Najważniejszy błąd: nowa notatka zapisuje się, ale lista jej nie pokazuje. Uczysz się, jak Compose trzyma stan, jak go „podnosić” do góry i jak opisać ekrany typem, żeby kompilator pilnował nawigacji.
 
 ## Problem
 
@@ -32,7 +32,7 @@ Co widzi użytkownik:
 
 ## Co zrobiliśmy
 
-To był przegląd — kod jeszcze się nie zmienił. Poniżej znaleziska od najważniejszych. Fragmenty „Przed” są z projektu, „Po” to propozycje.
+Najpierw przegląd, potem poprawki. Poniżej znaleziska od najważniejszych. Fragmenty „Przed” to stary kod, „Po” — kod po poprawkach (czasem skrócony).
 
 ### 1. Lokalna lista zasłania parametr (błąd)
 
@@ -87,7 +87,7 @@ Ekran to `enum`, a notatka do edycji leży osobno w `selectedNote: Note?`. Kompi
     enum class Screen { NOTES, ADD_NOTE, EDIT_NOTE }
     ```
 
-=== "Po (propozycja)"
+=== "Po"
 
     ```kotlin
     sealed interface Screen {
@@ -111,17 +111,17 @@ Ekran to `enum`, a notatka do edycji leży osobno w `selectedNote: Note?`. Kompi
         is Screen.Edit -> NoteEditorScreen(
             s.note,
             onSave = {
-                notes = zapisz(notes, it)
+                notes = saveNote(notes, it)
                 screen = Screen.Notes
             })
     }
     ```
 
-`zapisz` to mała funkcja „podmień po `id` albo dopisz” — napiszesz ją w ćwiczeniu 1.
+W projekcie ta funkcja nazywa się `saveNote` (plik `NoteList.kt`), w ćwiczeniu 1 napiszesz ją jako `zapisz`. Fragment wyżej jest uproszczony: w kodzie ekran dodawania dostaje tytuł i treść, a `id` nadaje `App`.
 
 ### 4. `System.currentTimeMillis()` we wspólnym kodzie (przenośność)
 
-`AddNoteScreen` jest w `commonMain`, a używa API Javy. Kompiluje się tylko dlatego, że oba cele (Android i desktop) to JVM. Po dodaniu iOS albo wersji web ten plik przestanie się budować. W `commonMain` używaj API Kotlina (`kotlin.*`) albo przekaż generowanie `id` z zewnątrz (ćwiczenie 2).
+`AddNoteScreen` jest w `commonMain`, a używa API Javy. Kompiluje się tylko dlatego, że oba cele (Android i desktop) to JVM. Po dodaniu iOS albo wersji web ten plik przestanie się budować. W `commonMain` używaj API Kotlina (`kotlin.*`) albo przekaż generowanie `id` z zewnątrz. W projekcie `AddNoteScreen` oddaje tylko tytuł i treść, a `App` nadaje `id` funkcją `nextNoteId(notes)` (ćwiczenie 2 to ta sama funkcja).
 
 ### 5. Stan znika po obrocie ekranu (pułapka)
 
@@ -135,10 +135,24 @@ var title by remember { mutableStateOf(note.title) }
 
 `remember` bez klucza liczy wartość **raz**. Jeśli ten sam `NoteEditorScreen` dostanie inną notatkę (np. w widoku dwukolumnowym na komputerze), pola dalej pokażą poprzednią. Rozwiązanie: `remember(note.id) { … }`.
 
+### Po poprawkach: jeden formularz
+
+Dodawanie i edycja wyglądały prawie tak samo, więc są teraz jednym `NoteForm`. Pola trzyma `rememberSaveable(formKey)`: przeżywają obrót ekranu, a dla innej notatki (inny klucz) startują od nowa. „Zapisz” jest w pasku i jest wyłączony, gdy oba pola są puste; strzałka „←” wraca do listy.
+
+```kotlin
+var title by rememberSaveable(formKey) {
+    mutableStateOf(initialTitle)
+}
+val canSave = title.isNotBlank() ||
+    content.isNotBlank()
+```
+
+Logikę listy (`saveNote`, `nextNoteId`) sprawdza nowy test `NoteListTest` w `commonTest`.
+
 ### 7. Porządki
 
 - `Greeting.kt`, `GreetingUtil.kt`, `Platform*.kt` i test `assertEquals(3, 1 + 2)` to resztki szablonu — można usunąć albo zostawić `Platform` jako wzór `expect`/`actual`.
-- Można zapisać pustą notatkę (bez tytułu i treści) — warto wyłączyć „Zapisz”, gdy oba pola są puste.
+- Można było zapisać pustą notatkę — teraz „Zapisz” jest wtedy wyłączony.
 
 ### Co jest dobrze
 
@@ -447,12 +461,12 @@ fun NotesScreen(
 
 ## Ćwiczenia w projekcie
 
-1. **Łatwe** — w `NotesScreen.kt` usuń lokalną listę i wewnętrzny `MaterialTheme`. Uruchom desktop (`./gradlew :desktopApp:run`), dodaj notatkę i sprawdź, że pojawia się na liście.
-2. **Średnie** — zamień `enum class Screen` na `sealed interface` z `Edit(val note: Note)`. Dodaj do `NoteEditorScreen` parametry `onSave: (Note) -> Unit` i `onBack: () -> Unit` (strzałka w `TopAppBar`, przycisk „Zapisz”), a w `App` użyj `zapisz(...)` z ćwiczenia 1.
-3. **Trudniejsze** — usuń `System.currentTimeMillis()` z `commonMain` (użyj `nastepneId`), zmień `remember` w edytorze na `remember(note.id)`, a pola tekstowe na `rememberSaveable`. Sprawdź na emulatorze: wpisz tekst, obróć ekran — tekst ma zostać.
+1. **Łatwe** — dodaj usuwanie: funkcję `deleteNote(notes, id)` w `NoteList.kt`, test do niej w `NoteListTest` i przycisk „Usuń” w pasku edytora.
+2. **Średnie** — w `NotesScreen` pokaż komunikat „Brak notatek”, gdy lista jest pusta, i skróć długą treść na karcie do 3 linii (`maxLines`, `overflow`).
+3. **Trudniejsze** — obsłuż systemowy przycisk wstecz na Androidzie tak, by z edytora wracał do listy, a nie zamykał aplikację. Sprawdź, czy da się to zrobić we wspólnym kodzie, czy potrzeba `expect`/`actual`.
 
-??? tip "Podpowiedź do ćwiczenia 2"
-    W `when (val s = screen)` gałąź `is Screen.Edit ->` daje dostęp do `s.note` bez `!!`. Strzałkę wstecz dodasz przez `navigationIcon = { IconButton(onClick = onBack) { … } }` w `TopAppBar`.
+??? tip "Podpowiedź do ćwiczenia 1"
+    `notes.filterNot { it.id == id }` zwraca nową listę bez tej notatki. W `NoteForm` dodaj opcjonalny parametr `onDelete: (() -> Unit)? = null` i pokazuj przycisk tylko, gdy nie jest `null` (przy nowej notatce nie ma czego usuwać).
 
 ## Do poczytania
 
