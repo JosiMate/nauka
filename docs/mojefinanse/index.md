@@ -6,4 +6,4 @@ Aplikacja do budżetu i inwestycji w Kotlin Multiplatform.
 
 <!-- LEKCJE: najnowsze na górze; jedna linia na lekcję -->
 
-*Jeszcze nie ma lekcji.*
+- **2026-12-03** — [Lokaty, konta oszczędnościowe i wyciąg Raisin](2026-12-03-lokaty-raisin-xirr.md) · odsetki, podatek Belki, parser PDF, XIRR, migracja SQLDelight
